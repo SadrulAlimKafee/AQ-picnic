@@ -254,7 +254,7 @@ export function ContributionCalculator() {
             <strong className="font-bold text-[#173440]">আব্দুল্লাহ শরীফ</strong> এর সাথে যোগাযোগ করুন।
           </p>
           <p className="font-medium">
-            বিকাশে (bKash) <strong className="font-bold text-[#173440]">Send Money</strong> করে গ্রুপে (Abdul Kader Foundation) <strong className="font-bold text-[#173440]">&apos;send&apos;</strong> এই মেসেজটা পাঠাবেন।
+            বিকাশে (bKash) <strong className="font-bold text-[#173440]">Send Money</strong> করে গ্রুপে (Abdul Kader Foundation) <strong className="font-bold text-[#173440]">&apos;sent&apos;</strong> এই মেসেজটা পাঠাবেন।
           </p>
         </div>
 
