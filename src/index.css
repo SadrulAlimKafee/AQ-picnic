@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo Da 2", system-ui, sans-serif;
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+
+  --color-sky-wash: #dff2ff;
+  --color-sun-cream: #fff7e6;
+  --color-meadow-mint: #e8f8ef;
+  --color-coral-picnic: #e55959;
+  --color-coral-soft: #ff8c82;
+  --color-mango: #f59e0b;
+  --color-mango-soft: #ffe28a;
+  --color-kaptai-teal: #158b84;
+  --color-kaptai-mint: #7de2d1;
+  --color-ink-forest: #173440;
+  --color-ink-muted: #42606d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-forest);
+    background-color: var(--color-sun-cream);
+  }
+
+  body {
+    overflow-x: hidden;
+    background: linear-gradient(
+      180deg,
+      #d6eeff 0%,
+      #edf7ff 20%,
+      #fff8ea 50%,
+      #eefaf3 82%,
+      #dff5e8 100%
+    );
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Soft coral-and-cream checkered gingham strip */
+.gingham-strip {
+  background-image:
+    linear-gradient(90deg, rgba(229, 89, 89, 0.24) 50%, transparent 50%),
+    linear-gradient(rgba(229, 89, 89, 0.24) 50%, transparent 50%);
+  background-size: 20px 20px;
+  background-color: #fff6ee;
+}
+
+/* Subtle dot-paper texture for the invitation postcard */
+.postcard-surface {
+  background-color: rgba(255, 253, 248, 0.96);
+  background-image: radial-gradient(rgba(23, 52, 64, 0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Playful compositor-only animations */
+@keyframes cloud-drift-right {
+  0% {
+    transform: translate3d(-16vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(114vw, 0, 0);
+  }
+}
+
+@keyframes cloud-drift-left {
+  0% {
+    transform: translate3d(112vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-18vw, 0, 0);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes sun-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes basket-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes basket-bounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.06, 0.94) rotate(-3deg);
+  }
+  60% {
+    transform: scale(0.97, 1.04) rotate(2.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes petal-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, -90px), 0) scale(1.1)
+      rotate(var(--rot, 160deg));
+  }
+}
+
+@keyframes number-tick {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, -5px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bird-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -6px, 0);
+  }
+}
+
+@keyframes boat-rock {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(6px, -2px, 0) rotate(1.4deg);
+  }
+}
+
+@keyframes boat-glide-right {
+  0% {
+    transform: translate3d(-240px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 240px), 0, 0);
+  }
+}
+
+@keyframes boat-glide-left {
+  0% {
+    transform: translate3d(calc(100vw + 260px), 0, 0);
+  }
+  100% {
+    transform: translate3d(-280px, 0, 0);
+  }
+}
+
+@keyframes boat-bob-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.8deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.8deg);
+  }
+}
+
+@keyframes oar-row {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes hand-wave {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes water-drift {
+  0%,
+  100% {
+    transform: translate3d(-16px, 0, 0);
+  }
+  50% {
+    transform: translate3d(16px, 0, 0);
+  }
+}
+
+@keyframes shimmer-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes reed-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-right 58s linear infinite;
+}
+
+.animate-cloud-med {
+  animation: cloud-drift-right 42s linear infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloud-drift-left 50s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+.animate-sun-spin {
+  animation: sun-spin 60s linear infinite;
+}
+
+.animate-basket-bob {
+  animation: basket-bob 3.6s ease-in-out infinite;
+}
+
+.animate-basket-bounce {
+  animation: basket-bounce 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-petal-pop {
+  animation: petal-pop 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-number-tick {
+  animation: number-tick 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-bird-glide {
+  animation: bird-glide 5.5s ease-in-out infinite;
+}
+
+.animate-boat-rock {
+  animation: boat-rock 4.8s ease-in-out infinite;
+}
+
+.animate-boat-glide-slow {
+  animation: boat-glide-right 44s linear infinite;
+}
+
+.animate-boat-glide-med {
+  animation: boat-glide-right 34s linear infinite;
+}
+
+.animate-boat-glide-left {
+  animation: boat-glide-left 38s linear infinite;
+}
+
+.animate-boat-bob-gentle {
+  animation: boat-bob-gentle 3.4s ease-in-out infinite;
+}
+
+.animate-oar-row {
+  animation: oar-row 2.2s ease-in-out infinite;
+}
+
+.animate-hand-wave {
+  animation: hand-wave 1.5s ease-in-out infinite;
+}
+
+.animate-water-drift {
+  animation: water-drift 7.5s ease-in-out infinite;
+}
+
+.animate-water-drift-reverse {
+  animation: water-drift 9s ease-in-out infinite reverse;
+}
+
+.animate-shimmer-pulse {
+  animation: shimmer-pulse 3.6s ease-in-out infinite;
+}
+
+.animate-reed-sway {
+  animation: reed-sway 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-med,
+  .animate-cloud-reverse,
+  .animate-float-gentle,
+  .animate-sun-spin,
+  .animate-basket-bob,
+  .animate-basket-bounce,
+  .animate-petal-pop,
+  .animate-number-tick,
+  .animate-bird-glide,
+  .animate-boat-rock,
+  .animate-boat-glide-slow,
+  .animate-boat-glide-med,
+  .animate-boat-glide-left,
+  .animate-boat-bob-gentle,
+  .animate-oar-row,
+  .animate-hand-wave,
+  .animate-water-drift,
+  .animate-water-drift-reverse,
+  .animate-shimmer-pulse,
+  .animate-reed-sway {
+    animation: none !important;
+  }
+}
