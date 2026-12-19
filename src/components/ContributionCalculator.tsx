@@ -6,6 +6,7 @@ const EXTRA_PRESETS = [0, 500, 1000, 1500, 2000];
 const MIN_EXTRA_CONTRIBUTION = 500;
 const RECIPIENT_EMAIL = 'sadrulalim.butex48@gmail.com';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+const BKASH_NUMBER = '01852170810';
 
 interface SubmittedLead {
   name: string;
@@ -43,6 +44,26 @@ export function ContributionCalculator() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedLead, setSubmittedLead] = useState<SubmittedLead | null>(null);
   const [copied, setCopied] = useState(false);
+  const [showBkash, setShowBkash] = useState(false);
+  const [bkashCopied, setBkashCopied] = useState(false);
+
+  const handleCopyBkash = async () => {
+    setShowBkash(true);
+    try {
+      await navigator.clipboard.writeText(BKASH_NUMBER);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = BKASH_NUMBER;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setBkashCopied(true);
+    window.setTimeout(() => setBkashCopied(false), 2500);
+  };
 
   const baseTotal = members * EVENT_CONFIG.baseFare;
   const grandTotal = baseTotal + extraAmount;
@@ -194,10 +215,53 @@ export function ContributionCalculator() {
           {summaryText}
         </div>
 
-        <p className="mt-4 rounded-2xl border border-[#F5DFC0] bg-[#FFF7EA] px-4 py-3 text-sm sm:text-base font-medium text-[#5B3D12]">
-          বিস্তারিত জানতে দয়া করে{' '}
-          <strong className="font-bold text-[#173440]">আব্দুল্লাহ শরীফ</strong> এর সাথে যোগাযোগ করুন।
+        <p className="mt-4 rounded-2xl border border-[#CBE7DE] bg-[#EEFAF5] px-4 py-3 text-sm sm:text-base font-medium text-[#154A46]">
+          বেইস ফেয়ার <strong className="font-bold">১০০ টাকা</strong> জনপ্রতি, তবে এর চেয়ে বেশি পেলে আমরা খুবই খুশি হবো।
         </p>
+
+        {/* bKash button — reveals number and automatically copies it */}
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={handleCopyBkash}
+            className="flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#E2136E] px-4 py-2.5 text-sm sm:text-base font-semibold text-white whitespace-nowrap transition-colors hover:bg-[#C61060] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2136E] focus-visible:ring-offset-2"
+          >
+            {bkashCopied ? (
+              <Check className="h-4 w-4 shrink-0" />
+            ) : (
+              <Copy className="h-4 w-4 shrink-0" />
+            )}
+            <span>
+              {bkashCopied ? 'বিকাশ নম্বর কপি হয়েছে!' : 'বিকাশ (bKash) নম্বর দেখুন ও কপি করুন'}
+            </span>
+          </button>
+
+          {showBkash && (
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F3B9D1] bg-[#FFF1F7] px-4 py-3">
+              <div>
+                <span className="block text-xs font-medium text-[#8C1D4E]">
+                  bKash Send Money নম্বর
+                </span>
+                <span className="font-mono text-base sm:text-lg font-bold text-[#173440] tabular-nums">
+                  {BKASH_NUMBER}
+                </span>
+              </div>
+              <span className="text-xs font-semibold text-[#B41159]">
+                {bkashCopied ? 'কপি করা হয়েছে' : 'ট্যাপ করে কপি করুন'}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-4 rounded-2xl border border-[#F5DFC0] bg-[#FFF7EA] px-4 py-3 text-sm sm:text-base leading-relaxed text-[#5B3D12] space-y-1.5">
+          <p className="font-medium">
+            বিস্তারিত জানতে দয়া করে{' '}
+            <strong className="font-bold text-[#173440]">আব্দুল্লাহ শরীফ</strong> এর সাথে যোগাযোগ করুন।
+          </p>
+          <p className="font-medium">
+            বিকাশে (bKash) <strong className="font-bold text-[#173440]">Send Money</strong> করে গ্রুপে (Abdul Kader Foundation) <strong className="font-bold text-[#173440]">&apos;send&apos;</strong> এই মেসেজটা পাঠাবেন।
+          </p>
+        </div>
 
         <div className="mt-5 flex flex-wrap gap-2.5">
           <button
@@ -221,6 +285,8 @@ export function ContributionCalculator() {
               setSubmittedLead(null);
               setName('');
               setErrorMsg(null);
+              setShowBkash(false);
+              setBkashCopied(false);
             }}
             className="flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl border border-[#D9E7EA] bg-white px-4 py-2 text-sm font-semibold text-[#42606D] whitespace-nowrap hover:bg-[#F7FAFB]"
           >
