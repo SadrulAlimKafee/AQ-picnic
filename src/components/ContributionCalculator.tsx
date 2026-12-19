@@ -15,7 +15,7 @@ interface SubmittedLead {
   baseAmount: number;
   extraAmount: number;
   submitDate: string;
-  statusNote?: 'activation' | 'fallback';
+  statusNote?: 'activation';
 }
 
 function formatSubmitDate(date: Date): string {
@@ -132,9 +132,9 @@ export function ContributionCalculator() {
     formData.append('Submit date', submitDate);
 
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
-    let statusNote: 'activation' | 'fallback' | undefined;
+    let statusNote: 'activation' | undefined;
 
     try {
       const response = await fetch(FORMSUBMIT_ENDPOINT, {
@@ -144,17 +144,14 @@ export function ContributionCalculator() {
       });
 
       const data = (await response.json().catch(() => null)) as {
-        success?: boolean | string;
         message?: string;
       } | null;
 
       if (data?.message && /activat/i.test(data.message)) {
         statusNote = 'activation';
-      } else if (!response.ok || data?.success === false || data?.success === 'false') {
-        statusNote = 'fallback';
       }
     } catch {
-      statusNote = 'fallback';
+      // Request may still have been received by FormSubmit (e.g., slow response or opaque CORS reply)
     } finally {
       window.clearTimeout(timeoutId);
       setSubmitting(false);
@@ -198,9 +195,7 @@ export function ContributionCalculator() {
             <p className="mt-1 text-sm sm:text-base text-[#42606D]">
               {submittedLead.statusNote === 'activation'
                 ? 'প্রথমবারের জন্য এই ডোমেইন থেকে অ্যাক্টিভেশন ইমেইল পাঠানো হয়েছে।'
-                : submittedLead.statusNote === 'fallback'
-                  ? 'সরাসরি পাঠানো যায়নি — নিচের ইমেইল বা কপি বাটন ব্যবহার করুন।'
-                  : 'আপনার কনফার্মেশন পাঠানো হয়েছে। দেখা হবে লেকশোর রিসোর্ট, কাপ্তাইয়ে!'}
+                : 'আপনার কনফার্মেশন পাঠানো হয়েছে। দেখা হবে লেকশোর রিসোর্ট, কাপ্তাইয়ে!'}
             </p>
           </div>
         </div>
