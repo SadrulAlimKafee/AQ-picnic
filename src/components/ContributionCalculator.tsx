@@ -5,7 +5,7 @@ import {EVENT_CONFIG, toBengaliDigits} from '../utils/bengali';
 const EXTRA_PRESETS = [0, 500, 1000, 1500, 2000];
 const MIN_EXTRA_CONTRIBUTION = 500;
 const RECIPIENT_EMAIL = 'sadrulalim.butex48@gmail.com';
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/b11cced3235c0636420b26ec59976a35';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
 
 interface SubmittedLead {
   name: string;
@@ -14,6 +14,7 @@ interface SubmittedLead {
   baseAmount: number;
   extraAmount: number;
   submitDate: string;
+  statusNote?: 'activation' | 'fallback';
 }
 
 function formatSubmitDate(date: Date): string {
@@ -103,22 +104,36 @@ export function ContributionCalculator() {
     formData.append('_subject', `Picnic Lead - ${trimmedName} (${members} Person, ${grandTotal} BDT)`);
     formData.append('_template', 'table');
     formData.append('_captcha', 'false');
+    formData.append('_url', window.location.href);
     formData.append('Name', trimmedName);
     formData.append('Person', String(members));
     formData.append('Amount', amountText);
     formData.append('Submit date', submitDate);
 
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 5000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
+    let statusNote: 'activation' | 'fallback' | undefined;
 
     try {
-      await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
         body: formData,
         signal: controller.signal,
       });
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      if (data?.message && /activat/i.test(data.message)) {
+        statusNote = 'activation';
+      } else if (!response.ok || data?.success === false || data?.success === 'false') {
+        statusNote = 'fallback';
+      }
     } catch {
-      // Keep the family UX smooth — the summary below still has a one-tap email & copy option
+      statusNote = 'fallback';
     } finally {
       window.clearTimeout(timeoutId);
       setSubmitting(false);
@@ -129,6 +144,7 @@ export function ContributionCalculator() {
         baseAmount: baseTotal,
         extraAmount,
         submitDate,
+        statusNote,
       });
     }
   };
@@ -159,14 +175,29 @@ export function ContributionCalculator() {
               ধন্যবাদ, {submittedLead.name}!
             </h3>
             <p className="mt-1 text-sm sm:text-base text-[#42606D]">
-              আপনার কনফার্মেশন পাঠানো হয়েছে। দেখা হবে লেকশোর রিসোর্ট, কাপ্তাইয়ে!
+              {submittedLead.statusNote === 'activation'
+                ? 'প্রথমবারের জন্য এই ডোমেইন থেকে অ্যাক্টিভেশন ইমেইল পাঠানো হয়েছে।'
+                : submittedLead.statusNote === 'fallback'
+                  ? 'সরাসরি পাঠানো যায়নি — নিচের ইমেইল বা কপি বাটন ব্যবহার করুন।'
+                  : 'আপনার কনফার্মেশন পাঠানো হয়েছে। দেখা হবে লেকশোর রিসোর্ট, কাপ্তাইয়ে!'}
             </p>
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-[#D8EFE7] bg-[#F3FBF8] p-4 font-mono text-sm leading-relaxed text-[#173440] whitespace-pre-line">
+        {submittedLead.statusNote === 'activation' && (
+          <p className="mt-4 rounded-2xl border border-[#F4DFB0] bg-[#FFF8E6] px-4 py-3 text-xs sm:text-sm text-[#6B4A10]">
+            অনুগ্রহ করে <strong>{RECIPIENT_EMAIL}</strong> ইনবক্স (বা <strong>Spam</strong> ফোল্ডার) চেক করে FormSubmit-এর <strong>ACTIVATE FORM</strong> বাটনে একবার ক্লিক করুন।
+          </p>
+        )}
+
+        <div className="mt-5 rounded-2xl border border-[#D8EFE7] bg-[#F3FBF8] p-4 font-mono text-[13px] sm:text-sm leading-relaxed text-[#173440] whitespace-pre-line">
           {summaryText}
         </div>
+
+        <p className="mt-4 rounded-2xl border border-[#F5DFC0] bg-[#FFF7EA] px-4 py-3 text-sm sm:text-base font-medium text-[#5B3D12]">
+          বিস্তারিত জানতে দয়া করে{' '}
+          <strong className="font-bold text-[#173440]">আব্দুল্লাহ শরীফ</strong> এর সাথে যোগাযোগ করুন।
+        </p>
 
         <div className="mt-5 flex flex-wrap gap-2.5">
           <button
